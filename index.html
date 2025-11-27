@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Administración de Centros de Datos – UNS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Sitio institucional de apoyo al curso Administración de Centros de Datos, Universidad Nacional del Santa."
+  />
+  <style>
+    :root {
+      --primary: #003366;   /* azul institucional */
+      --secondary: #f5b100; /* dorado/acento */
+      --bg: #f4f6fb;
+      --text: #222222;
+      --muted: #666666;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #001b3d);
+      color: white;
+      padding: 1.5rem 1rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .header-text h1 {
+      font-size: 1.3rem;
+      letter-spacing: 0.03em;
+    }
+
+    .header-text p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 0.6rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(245, 177, 0, 0.12);
+      color: #ffe28a;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(245, 177, 0, 0.5);
+    }
+
+    main {
+      padding: 1.5rem 1rem 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 1.2rem 1.3rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .card h2 span.icon {
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .pill {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: #e3ebff;
+      color: #12306b;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .pill.alt {
+      background: #fff4d6;
+      color: #614100;
+    }
+
+    ul, ol {
+      margin-left: 1rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    ul li, ol li {
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 0.5rem 0 0.2rem;
+      color: #111827;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .highlight-box {
+      margin-top: 0.75rem;
+      padding: 0.7rem 0.8rem;
+      border-radius: 10px;
+      border-left: 4px solid var(--secondary);
+      background: #fffaf0;
+      font-size: 0.9rem;
+      color: #5b4400;
+    }
+
+    .steps-list {
+      margin-top: 0.4rem;
+    }
+
+    .steps-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.6rem;
+    }
+
+    .kpi {
+      padding: 0.55rem 0.6rem;
+      border-radius: 10px;
+      background: #f0f4ff;
+      font-size: 0.8rem;
+      color: #1f2933;
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 0.78rem;
+      color: #0b1f4a;
+      margin-bottom: 0.1rem;
+    }
+
+    .tagline {
+      font-size: 0.85rem;
+      font-style: italic;
+      margin-top: 0.5rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      padding: 1rem;
+      font-size: 0.78rem;
+      text-align: center;
+      color: var(--muted);
+      background: #f0f2f7;
+    }
+
+    a {
+      color: #0f5fba;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .small {
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-top">
+      <div class="logo-circle">
+        UNS
+      </div>
+      <div class="header-text">
+        <h1>Administración de Centros de Datos</h1>
+        <p>Universidad Nacional del Santa · Escuela Profesional de Ingeniería de Sistemas e Informática</p>
+        <span class="badge">Semana 12 · Centros de Datos en la Nube</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container grid">
+      <!-- Columna principal -->
+      <section class="card">
+        <h2><span class="icon">☁️</span> Presentación del curso y de la práctica</h2>
+        <p>
+          Este sitio web ha sido preparado como recurso institucional de apoyo al curso
+          <strong>Administración de Centros de Datos</strong>, con énfasis en la
+          <strong>Semana 12: Centros de Datos en la Nube</strong>. Aquí encontrarás la
+          descripción general de la práctica, sus objetivos y los lineamientos básicos para
+          desplegar servicios en una plataforma cloud (por ejemplo, AWS, Azure o GCP).
+        </p>
+
+        <p class="section-title">Objetivo de la práctica</p>
+        <p>
+          Que el estudiante sea capaz de <strong>desplegar un servicio web básico</strong> en un
+          centro de datos en la nube, analizar su rendimiento, estimar sus costos y reflexionar
+          sobre las diferencias frente a un centro de datos físico tradicional.
+        </p>
+
+        <div class="pill-row">
+          <span class="pill">Cloud Computing</span>
+          <span class="pill">Centros de Datos en la Nube</span>
+          <span class="pill">IaaS · PaaS · SaaS</span>
+          <span class="pill alt">UNS · Visión Futurista</span>
+        </div>
+
+        <p class="section-title">Competencias que se fortalecen</p>
+        <ul>
+          <li>Comprensión de la arquitectura de un centro de datos en la nube.</li>
+          <li>Capacidad para configurar servicios en plataformas cloud.</li>
+          <li>Análisis crítico de rendimiento, costos y disponibilidad.</li>
+          <li>Visión estratégica sobre el rol del cloud en la universidad.</li>
+        </ul>
+
+        <div class="highlight-box">
+          <strong>Importante:</strong> En esta práctica se espera que el estudiante proponga,
+          cuestione y analice con criterio propio. La infraestructura en la nube es una
+          herramienta; el valor está en cómo la diseñamos y la usamos de forma responsable.
+        </div>
+      </section>
+
+      <!-- Columna lateral -->
+      <aside class="card">
+        <h2><span class="icon">📌</span> Información rápida</h2>
+        <p class="small"><strong>Docente:</strong> (Nombre del profesor / investigadora/or)</p>
+        <p class="small"><strong>Ciclo:</strong> X · Pregrado</p>
+        <p class="small"><strong>Modalidad:</strong> Laboratorio en red + Nube</p>
+
+        <p class="section-title">Resultados esperados</p>
+        <ul class="small">
+          <li>Publicación correcta de una página web institucional en la nube.</li>
+          <li>Estimación básica de costos de infraestructura cloud.</li>
+          <li>Comparación argumentada entre data center físico y cloud.</li>
+        </ul>
+
+        <p class="section-title">Indicadores clave (KPIs)</p>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <strong>Disponibilidad</strong>
+            Uptime del servicio web durante la práctica.
+          </div>
+          <div class="kpi">
+            <strong>Latencia</strong>
+            Tiempo de respuesta observado desde el laboratorio.
+          </div>
+          <div class="kpi">
+            <strong>Escalabilidad</strong>
+            Facilidad para aumentar recursos en la nube.
+          </div>
+          <div class="kpi">
+            <strong>Costo estimado</strong>
+            Proyección mensual basada en el uso y la región.
+          </div>
+        </div>
+
+        <p class="tagline">
+          “La nube no reemplaza al centro de datos; lo expande hacia un ecosistema más ágil,
+          distribuido y sostenible.”
+        </p>
+      </aside>
+    </div>
+
+    <!-- Segunda fila de contenido -->
+    <div class="container" style="margin-top: 1.5rem;">
+      <section class="card">
+        <h2><span class="icon">🧪</span> Guía general de la práctica en la nube</h2>
+
+        <p class="section-title">1. Preparación</p>
+        <ul class="steps-list">
+          <li>Crear o activar una cuenta educativa en la plataforma cloud definida por el docente.</li>
+          <li>Seleccionar la región adecuada (por ejemplo, cercana geográficamente).</li>
+          <li>Revisar los límites del nivel gratuito (free tier) y las buenas prácticas de seguridad.</li>
+        </ul>
+
+        <p class="section-title">2. Despliegue del servicio</p>
+        <ul class="steps-list">
+          <li>Crear una instancia de cómputo (máquina virtual) con un sistema operativo servidor (ej. Ubuntu).</li>
+          <li>Configurar reglas de seguridad mínimas: SSH, HTTP/HTTPS y control de direcciones IP.</li>
+          <li>Instalar un servidor web (Apache o Nginx) y publicar este archivo <code>index.html</code>.</li>
+          <li>Verificar el acceso desde el navegador del laboratorio o de la red UNS.</li>
+        </ul>
+
+        <p class="section-title">3. Análisis de costos y rendimiento</p>
+        <ul class="steps-list">
+          <li>Estimar el costo mensual de mantener esta instancia activa.</li>
+          <li>Comparar el uso de CPU, memoria y red con una máquina virtual local del laboratorio.</li>
+          <li>Reflexionar sobre ventajas y desventajas en el contexto de la UNS.</li>
+        </ul>
+
+        <p class="section-title">4. Entregables sugeridos</p>
+        <ul class="steps-list">
+          <li>Capturas de pantalla del panel de la nube (instancias, seguridad, métricas).</li>
+          <li>URL pública de acceso al sitio web institucional desplegado.</li>
+          <li>Breve informe de conclusiones técnicas y reflexiones sobre la adopción de centros de datos en la nube en la universidad.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>
+      Curso: <strong>Administración de Centros de Datos</strong> · Universidad Nacional del Santa.<br />
+      Este recurso web ha sido diseñado como material de apoyo académico para prácticas en entornos cloud.
+    </p>
+  </footer>
+</body>
+</html>
